@@ -13,36 +13,36 @@ typedef TooltipBuilder = Widget Function(
   Widget scrim,
 );
 
-class InheritedTooltipArea extends InheritedWidget {
-  final JustTheTooltipAreaState data;
+class InheritedTooltipArea2 extends InheritedWidget {
+  final JustTheTooltipArea2State data;
 
-  const InheritedTooltipArea({
+  const InheritedTooltipArea2({
     super.key,
     required this.data,
     required super.child,
   });
 
   @override
-  bool updateShouldNotify(covariant InheritedTooltipArea oldWidget) =>
+  bool updateShouldNotify(covariant InheritedTooltipArea2 oldWidget) =>
       data != oldWidget.data;
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<JustTheTooltipAreaState>('data', data));
+    properties.add(DiagnosticsProperty<JustTheTooltipArea2State>('data', data));
   }
 }
 
-class JustTheTooltipArea extends StatefulWidget {
+class JustTheTooltipArea2 extends StatefulWidget {
   final TooltipBuilder builder;
 
-  const JustTheTooltipArea({super.key, required this.builder});
+  const JustTheTooltipArea2({super.key, required this.builder});
 
   /// Used to retrieve the scope of the tooltip. This scope is responsible for
   /// managing the children `JustTheTooltip`s
-  static JustTheTooltipAreaState of(BuildContext context) {
+  static JustTheTooltipArea2State of(BuildContext context) {
     final scope =
-        context.dependOnInheritedWidgetOfExactType<InheritedTooltipArea>();
+        context.dependOnInheritedWidgetOfExactType<InheritedTooltipArea2>();
 
     assert(
       () {
@@ -60,15 +60,15 @@ class JustTheTooltipArea extends StatefulWidget {
     return scope!.data;
   }
 
-  static JustTheTooltipAreaState? maybeOf(BuildContext context) {
+  static JustTheTooltipArea2State? maybeOf(BuildContext context) {
     final scope =
-        context.dependOnInheritedWidgetOfExactType<InheritedTooltipArea>();
+        context.dependOnInheritedWidgetOfExactType<InheritedTooltipArea2>();
 
     return scope?.data;
   }
 
   @override
-  State<JustTheTooltipArea> createState() => JustTheTooltipAreaState();
+  State<JustTheTooltipArea2> createState() => JustTheTooltipArea2State();
 }
 
 // TODO: Change the logic here eventually to something cleaner.
@@ -78,7 +78,7 @@ class JustTheTooltipArea extends StatefulWidget {
 /// from the child, that would trigger a rebuild of the child... Which, without
 /// fancy logic, would cause this parent to rebuild again. To avoid that, we
 /// instead update the listeners and they then only update their state.
-class JustTheTooltipAreaState extends State<JustTheTooltipArea> {
+class JustTheTooltipArea2State extends State<JustTheTooltipArea2> {
   var entry = ValueNotifier<Widget?>(null);
   var skrim = ValueNotifier<Widget?>(null);
 
@@ -91,13 +91,6 @@ class JustTheTooltipAreaState extends State<JustTheTooltipArea> {
     }
   }
 
-  void updateEntries({required Widget entry, required Widget skrim}) {
-    if (mounted) {
-      this.entry.value = entry;
-      this.skrim.value = skrim;
-    }
-  }
-
   void removeEntries() {
     if (mounted) {
       entry.value = null;
@@ -107,7 +100,7 @@ class JustTheTooltipAreaState extends State<JustTheTooltipArea> {
 
   @override
   Widget build(BuildContext context) {
-    return InheritedTooltipArea(
+    return InheritedTooltipArea2(
       data: this,
       // This Builder allows direct children to call `JustTheTooltipArea.of`
       // without requiring a builder themselves.

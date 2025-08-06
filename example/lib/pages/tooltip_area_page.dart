@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:just_the_tooltip2/just_the_tooltip.dart';
 
 class TooltipAreaExamplePage extends StatefulWidget {
   const TooltipAreaExamplePage({Key? key}) : super(key: key);
@@ -31,7 +31,7 @@ class _TooltipAreaExamplePageState extends State<TooltipAreaExamplePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('It goes under me')),
-      body: JustTheTooltipArea(
+      body: JustTheTooltipArea2(
         builder: (context, tooltip, scrim) {
           return Stack(
             fit: StackFit.passthrough,
@@ -39,10 +39,11 @@ class _TooltipAreaExamplePageState extends State<TooltipAreaExamplePage> {
               ListView(
                 controller: scrollController,
                 children: List.generate(
-                  40,
+                  10,
                   (index) {
-                    if (index == 15) {
-                      return JustTheTooltipEntry(
+                    if (index == 2 || index == 7) {
+                      return JustTheTooltipEntry2(
+                        key: Key(index.toString()),
                         scrollController: scrollController,
                         isModal: true,
                         tailLength: 20.0,

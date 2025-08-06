@@ -1,12 +1,12 @@
 part of './just_the_tooltip.dart';
 
 /// A Tooltip widget that delegates to creation and use of the tooltip and
-/// skrim to the outer [JustTheTooltipArea]. This class is useless if not
-/// nested within a [JustTheTooltipArea].
+/// skrim to the outer [JustTheTooltipArea2]. This class is useless if not
+/// nested within a [JustTheTooltipArea2].
 ///
 /// {@macro just_the_tooltip.overlay.constructor}
-class JustTheTooltipEntry extends StatefulWidget implements JustTheInterface {
-  const JustTheTooltipEntry({
+class JustTheTooltipEntry2 extends StatefulWidget implements JustTheInterface2 {
+  const JustTheTooltipEntry2({
     super.key,
     required this.content,
     required this.child,
@@ -33,9 +33,9 @@ class JustTheTooltipEntry extends StatefulWidget implements JustTheInterface {
     this.borderRadius = const BorderRadius.all(Radius.circular(6)),
     this.tailLength = 16.0,
     this.tailBaseWidth = 32.0,
-    this.tailBuilder = JustTheInterface.defaultTailBuilder,
+    this.tailBuilder = JustTheInterface2.defaultTailBuilder,
     this.animatedTransitionBuilder =
-        JustTheInterface.defaultAnimatedTransitionBuilder,
+        JustTheInterface2.defaultAnimatedTransitionBuilder,
     this.backgroundColor,
     this.textDirection = TextDirection.ltr,
     this.shadow,
@@ -44,7 +44,7 @@ class JustTheTooltipEntry extends StatefulWidget implements JustTheInterface {
   });
 
   @override
-  final JustTheController? controller;
+  final JustTheController2? controller;
 
   @override
   final Widget content;
@@ -141,13 +141,16 @@ class JustTheTooltipEntry extends StatefulWidget implements JustTheInterface {
   final ScrollController? scrollController;
 
   @override
-  JustTheTooltipState<Widget> createState() => _JustTheTooltipEntryState();
+  JustTheTooltip2State<Widget> createState() => _JustTheTooltipEntry2State();
+  
+  @override
+  bool get preferredDirectionWhenHalfScreen => false;
 }
 
 // TODO: I think I want notifications instead... I'm really not sure
 // https://stackoverflow.com/a/65854697/8213910
-class _JustTheTooltipEntryState extends JustTheTooltipState<Widget> {
-  InheritedTooltipArea? area;
+class _JustTheTooltipEntry2State extends JustTheTooltip2State<Widget> {
+  InheritedTooltipArea2? area;
 
   @override
   Widget? get entry => area?.data.entry.value;
@@ -159,7 +162,7 @@ class _JustTheTooltipEntryState extends JustTheTooltipState<Widget> {
   void didChangeDependencies() {
     // I must save a reference to the ancestor here because this is not callable
     // in dispose.
-    area = context.dependOnInheritedWidgetOfExactType<InheritedTooltipArea>();
+    area = context.dependOnInheritedWidgetOfExactType<InheritedTooltipArea2>();
 
     super.didChangeDependencies();
   }
@@ -192,18 +195,9 @@ class _JustTheTooltipEntryState extends JustTheTooltipState<Widget> {
     final entry = _createEntry();
     final skrim = _createSkrim();
 
-    final tooltipArea = JustTheTooltipArea.of(context);
+    final tooltipArea = JustTheTooltipArea2.of(context);
 
     tooltipArea.setEntries(entry: entry, skrim: skrim);
-  }
-
-  void _updateEntries() {
-    final entry = _createEntry();
-    final skrim = _createSkrim();
-
-    final tooltipArea = JustTheTooltipArea.of(context);
-
-    tooltipArea.updateEntries(entry: entry, skrim: skrim);
   }
 
   @override
@@ -212,14 +206,5 @@ class _JustTheTooltipEntryState extends JustTheTooltipState<Widget> {
     cancelShowTimer();
 
     area?.data.removeEntries();
-  }
-
-  @override
-  void didUpdateWidget(covariant JustTheInterface oldWidget) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _updateEntries();
-    });
-
-    super.didUpdateWidget(oldWidget);
   }
 }
